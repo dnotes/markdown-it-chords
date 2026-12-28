@@ -43,6 +43,12 @@ function chords(state, silent) {
 
 	/* istanbul ignore else */
 	if (!silent) {
+		const previous = state.tokens[state.tokens.length - 1]
+		if (previous && previous.type === 'chord_close' && /^ {2,}$/.test(state.pending)) {
+			// Keep the final space breakable so long lines can still wrap.
+			state.pending = '\u00a0'.repeat(state.pending.length - 1) + ' '
+		}
+
 		token = state.push('chord_open', 'span', 1)
 		token.attrs = [['class', classes]]
 

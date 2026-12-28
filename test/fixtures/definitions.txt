@@ -60,3 +60,10 @@ Bracketed statements that are not chords
 .
 <p>[example]</p>
 .
+
+Spaces between chords
+.
+[F]    [G]   lyrics
+.
+<p><span class="chord"><span class="inner"><i class="name">F</i></span></span>    <span class="chord"><span class="inner"><i class="name">G</i></span></span>   lyrics</p>
+.
